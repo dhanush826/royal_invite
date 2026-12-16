@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b17"><title>{{ invite.partner_one }} & {{ invite.partner_two }} | The Royal Heirloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<canvas id="goldParticles" class="gold-particles" aria-hidden="true"></canvas>
+<div class="botanical-drift" aria-hidden="true"><span>✿</span><span>❧</span><span>✾</span><span>❀</span><span>✧</span><span>❧</span></div>
+<div class="grain"></div>
+<div class="intro" id="intro">
+ <div class="micro"><span>A NIGHT OF LOVE & LIGHT</span><b>✦</b><span>EST. IN LOVE</span></div>
+ <div class="moonlit-stage">
+  <div class="moon-orbit orbit-one"></div><div class="moon-orbit orbit-two"></div>
+  <div class="moon-disc"></div><div class="letter-glow"></div>
+  <div class="intro-copy"><div class="crest">☾ ✦</div><p class="eyebrow">A LITTLE MAGIC, JUST FOR YOU</p>
+   <h1>Moonlit<br><em>Promises</em></h1><p class="couple">{{ invite.partner_one }} <i>&</i> {{ invite.partner_two }}</p>
+   <button id="enterButton" class="enter">UNFOLD OUR STORY <b>✧</b></button><p class="hint">TAP TO LET THE MAGIC BEGIN</p>
+  </div>
+  <div class="ribbon ribbon-a"></div><div class="ribbon ribbon-b"></div>
+ </div>
+ <div class="micro"><span>A STORY WRITTEN IN THE STARS</span><b>✦</b><span>MADE WITH LOVE</span></div>
+</div>
+<main id="invitation" aria-hidden="true">
+ <nav class="nav"><a href="#home">LAVENDER AFTERGLOW <span>✦</span></a><a href="#celebration">{{ invite.date_display }}</a></nav>
+ <section class="hero section" id="home"><div class="side-note">A LOVE STORY · 2027</div><div class="star">✧</div><div class="hero-bloom" aria-hidden="true">❀</div>
+  <p class="eyebrow reveal">TOGETHER WITH OUR FAMILIES</p>
+  <h2 class="hero-title reveal">{{ invite.partner_one }} <small>&</small><br><em>{{ invite.partner_two }}</em></h2>
+  <div class="rule reveal">✦</div><p class="hero-message reveal">{{ invite.message }}</p>
+  <a class="scroll-cue" href="#celebration">FOLLOW THE STARDUST <b>↓</b></a><div class="seal">S <small>✦</small> D</div>
+ </section>
+ <section class="story section" id="celebration"><div class="kicker reveal">01 / THE OCCASION</div><div class="story-grid">
+  <div class="art reveal"><div class="art-vine" aria-hidden="true">❧</div><div class="halo"></div><div class="art-arch"><div><span>✧</span><strong>Written<br>in the stars</strong><span>❀</span></div></div><small>A MOMENT TO CHERISH</small></div>
+  <div class="story-copy"><p class="eyebrow reveal">SAVE THE DATE</p><h3 class="section-title reveal">An elegant beginning<br><em>to a beautiful forever.</em></h3>
+   <p class="body reveal">Some moments become treasured memories. Join us as two hearts and two families come together for a day filled with joy, blessings and new beginnings.</p>
+   <div class="date-panel reveal"><div><small>THE DAY</small><b>{{ invite.day }}</b></div><strong class="date-number">11</strong><div><small>THE MONTH</small><b>MARCH 2027</b></div></div>
+   <div class="countdown reveal" id="countdown" data-date="{{ invite.date_iso }}"><div><b id="days">---</b><small>DAYS</small></div><i>:</i><div><b id="hours">--</b><small>HOURS</small></div><i>:</i><div><b id="minutes">--</b><small>MINUTES</small></div><i>:</i><div><b id="seconds">--</b><small>SECONDS</small></div></div>
+  </div></div></section>
+ <section class="details section"><div class="section-bloom" aria-hidden="true">✿</div><div class="kicker reveal">02 / THE GATHERING</div><p class="eyebrow reveal">WE WOULD BE HONOURED BY YOUR PRESENCE</p><h3 class="section-title centered reveal">The celebration<br><em>awaits you.</em></h3>
+  <div class="cards"><article class="card reveal"><span>✧</span><small>WHEN</small><h4>{{ invite.date_display }}</h4><p>{{ invite.day }} · {{ invite.time }}</p></article>
+   <article class="card featured reveal"><span>⌖</span><small>WHERE</small><h4>{{ invite.venue }}</h4><p>{{ invite.address }}</p><a href="{{ invite.map_url }}" target="_blank" rel="noopener">VIEW LOCATION ↗</a></article>
+   <article class="card reveal"><span>❀</span><small>DRESS WITH</small><h4>Festive Elegance</h4><p>Come as you are, in your celebration best.</p></article></div>
+ </section>
+ <section class="guest section"><div class="kicker reveal">03 / A NOTE FOR YOU</div><div class="guest-inner reveal"><div class="flower">❀</div><p class="eyebrow">YOUR PRESENCE IS OUR PRESENT</p>
+  <h3 class="section-title">A day made brighter<br><em>with you in it.</em></h3><p class="body">We look forward to celebrating this special milestone with the people who make life meaningful. Your blessings and warm wishes mean the world to us.</p>
+  <button id="wishButton" class="wish">SEND YOUR GOOD WISHES <b>↗</b></button><p id="wishFeedback" class="feedback" aria-live="polite"></p></div></section>
+ <footer><div class="footer-mark">S <span>✦</span> D</div><p>{{ invite.partner_one }} & {{ invite.partner_two }}</p><small>{{ invite.date_display }} · {{ invite.venue }}</small><hr><small>A LITTLE MAGIC, MADE TO LAST</small></footer>
+</main>
+<button id="backTop" class="back-top" aria-label="Back to top">↑</button>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
